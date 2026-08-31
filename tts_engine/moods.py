@@ -17,6 +17,24 @@ MOODS = {
         "pitch_semitones": 0.0,
         "gain_db": 0.0,
     },
+    "cute": {
+        "label": "प्यारो",
+        "female": dict(length_scale=0.97, noise_scale=0.75, noise_scale_w=0.85),
+        "male": dict(speaking_rate=1.03, noise_scale=0.75, noise_scale_duration=0.85),
+        "female_natural": dict(length_scale=0.97),
+        "english": dict(speaking_rate=1.03),
+        "pitch_semitones": 2.5,
+        "gain_db": 0.5,
+    },
+    "energetic": {
+        "label": "ऊर्जावान",
+        "female": dict(length_scale=0.82, noise_scale=0.90, noise_scale_w=0.95),
+        "male": dict(speaking_rate=1.20, noise_scale=0.90, noise_scale_duration=0.95),
+        "female_natural": dict(length_scale=0.82),
+        "english": dict(speaking_rate=1.20),
+        "pitch_semitones": 1.2,
+        "gain_db": 2.5,
+    },
     "happy": {
         "label": "खुशी",
         "female": dict(length_scale=0.88, noise_scale=0.85, noise_scale_w=0.90),
@@ -55,4 +73,4 @@ MOODS = {
     },
 }
 
-DEFAULT_MOOD = "neutral"
+DEFAULT_MOOD = "cute"

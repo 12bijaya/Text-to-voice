@@ -59,7 +59,10 @@ def _resample(audio, sample_rate, target_sr=TARGET_SR):
 def _render_to_mp3(audio, sample_rate, pitch_semitones, gain_db):
     """Apply mood pitch/gain post-processing and encode to MP3, via ffmpeg."""
     pitch_scale = 2 ** (pitch_semitones / 12)
-    filters = f"rubberband=pitch={pitch_scale}:formant=preserved,volume={gain_db}dB"
+    # formant=shifted (not preserved): a higher pitch should sound like a
+    # genuinely smaller/higher voice, not an adult voice artificially bent
+    # upward -- the latter is what read as strained/nervous rather than cute.
+    filters = f"rubberband=pitch={pitch_scale}:formant=shifted,volume={gain_db}dB"
     proc = subprocess.run(
         [
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
