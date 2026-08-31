@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Downloaded model weights (fetched by scripts/setup_model.sh)
+models/nepali-vits-tts/*.pth
+models/nepali-fastpitch-v1/*.pth
+
+# Cython build artifacts for the vendored VITS monotonic_align extension
+vendor/vits/monotonic_align/core.c
+vendor/vits/monotonic_align/build/
+vendor/vits/monotonic_align/monotonic_align/

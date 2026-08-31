@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepali Text to Speech</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>नेपाली Text to Speech</h1>
+    <p class="subtitle">Offline Nepali speech synthesis — Devanagari वा Roman (kasto chha) दुवैमा टाइप गर्न सकिन्छ</p>
+
+    <form id="tts-form">
+      <textarea id="text" name="text" rows="8" maxlength="200000"
+        placeholder="यहाँ नेपाली पाठ लेख्नुहोस् (Devanagari वा roman, जस्तै: kasto chha)... लामो स्क्रिप्ट पनि ठिक छ, स्वतः वाक्यमा विभाजित हुन्छ"></textarea>
+      <div class="char-count"><span id="char-count">0</span> अक्षर</div>
+
+      <div class="option-row">
+        <div class="option-group">
+          <label>आवाज</label>
+          <div class="pill-group" id="voice-group">
+            <button type="button" class="pill active" data-voice="female_natural">महिला (उन्नत)</button>
+            <button type="button" class="pill" data-voice="female">महिला (छिटो)</button>
+            <button type="button" class="pill" data-voice="male">पुरुष</button>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <label>मूड</label>
+          <select id="mood" name="mood">
+            {% for key, mood in moods.items() %}
+            <option value="{{ key }}" {% if key == default_mood %}selected{% endif %}>{{ mood.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <p class="mood-note">मूड एक अनुमानित प्रभाव हो (गति/पिच परिवर्तन) — यो वास्तविक भावनात्मक आवाज होइन। "महिला (उन्नत)" बढी प्राकृतिक तर अलि ढिलो हुन्छ।</p>
+
+      <input type="hidden" id="voice" name="voice" value="female_natural">
+      <button type="submit" id="submit-btn">🔊 आवाज बनाउनुहोस्</button>
+    </form>
+
+    <div id="status"></div>
+
+    <div id="player-wrap" class="hidden">
+      <audio id="player" controls></audio>
+      <a id="download-link" download="speech.mp3">Download .mp3</a>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
