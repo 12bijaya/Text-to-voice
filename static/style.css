@@ -134,7 +134,12 @@ textarea:focus {
   color: white;
 }
 
-#mood {
+#language {
+  float: right;
+  margin: 0 0 6px 8px;
+}
+
+#language, #mood {
   background: #10131f;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -182,3 +187,9 @@ audio { width: 100%; }
 }
 
 #download-link:hover { text-decoration: underline; }
+
+@media (max-width: 540px) {
+  #language { float: none; display: block; margin: 0 0 10px auto; }
+  .option-group { min-width: 0; max-width: 100%; }
+  .pill { padding-inline: clamp(4px, 2vw, 10px); overflow-wrap: anywhere; }
+}
